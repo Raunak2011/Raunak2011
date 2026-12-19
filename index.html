@@ -19,7 +19,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=9">
+    <link rel="stylesheet" href="css/styles.css?v=10">
     <link rel="icon" type="image/x-icon" href="image/favicon.ico">
     <script>
         (function () {
@@ -34,7 +34,26 @@
 </head>
 
 <body>
+    <div class="progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
+        <div class="nav shell">
+            <span class="mono">Student <span class="accent">Developer
+                </span></span>
+            <button class="theme-toggle" id="themeToggle" type="button" title="Toggle theme"
+                aria-label="Switch to light theme" aria-pressed="false">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                    </path>
+                </svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
     </header>
 
     <main id="main">
@@ -44,11 +63,10 @@
                     <span class="greet">Hi, I&rsquo;m</span>
                     <span class="name">Raunak<span class="period">.</span></span>
                 </h1>
-                <p class="intro header">I&rsquo;m new to coding, just curious enough to try and learn it. Right now
-                    I&rsquo;m
-                    working through Java, CSS, HTML and JavaScript, building small things on the web along the way.</p>
+                <p class="intro">I&rsquo;m new to coding and curious about how things work under the hood. Right now
+                    I&rsquo;m learning Java, HTML, CSS, and JavaScript while building small projects on the web.</p>
                 <div class="hero-actions">
-                    <a class="btn primary header" href="#work">See my creations <span aria-hidden="true">→</span></a>
+                    <a class="btn primary" href="#work">See my creations <span aria-hidden="true">→</span></a>
                 </div>
                 <p class="hero-note mono">Always learning · Always building</p>
             </div>
@@ -79,35 +97,35 @@
                 <div class="terminal-status mono">
                     <span class="branch">main</span>
                     <span>UTF-8</span>
-                    <span>Ln 17, Col 2</span>
+                    <span>Ln 18, Col 2</span>
                 </div>
             </div>
 
             <div class="hero-index mono">
                 <span>Portfolio / 2026</span>
-                <span class="scroll-hint">Scroll <span aria-hidden="true">↓</span></span>
+                <a class="scroll-hint" href="#about">Scroll <span aria-hidden="true">↓</span></a>
             </div>
         </section>
 
         <section class="section shell" id="about">
             <div class="section-head reveal">
                 <p class="kicker mono">About me</p>
-                <h2 class="header">Curious by nature.<br><span class="accent">Creative by choice.</span></h2>
+                <h2>Curious by nature.<br><span class="accent">Creative by choice.</span></h2>
             </div>
 
             <div class="about-grid">
-                <div class="about-copy reveal header">
-                    <p>I&rsquo;m Raunak, a student who is just getting started with programming. I&rsquo;m drawn to the
-                        space where creativity meets technology &mdash; where a small observation can become something
-                        useful, delightful and real.</p>
-                    <p>This site is my corner of the internet: a place to keep what I&rsquo;m learning and show what
+                <div class="about-copy reveal">
+                    <p>I&rsquo;m Raunak, a student developer just getting started with programming. I&rsquo;m drawn to
+                        the space where creativity meets technology, where a small observation can become
+                        something useful, thoughtful, and real.</p>
+                    <p>This site is my corner of the internet: a place to track what I&rsquo;m learning and share what
                         I&rsquo;m building. Expect it to grow as I do.</p>
                 </div>
 
                 <div class="skills reveal">
                     <div class="skill-group">
                         <p class="skill-label mono">Things I enjoy</p>
-                        <ul class="tags mono">
+                        <ul class="tags">
                             <li>Visual design</li>
                             <li>Creative coding</li>
                             <li>Building ideas</li>
@@ -115,7 +133,7 @@
                     </div>
                     <div class="skill-group">
                         <p class="skill-label mono">Currently learning</p>
-                        <ul class="tags learning mono">
+                        <ul class="tags learning">
                             <li>Java</li>
                             <li>Spring Boot</li>
                             <li>Programming basics</li>
@@ -129,36 +147,52 @@
         <section class="section shell" id="work">
             <div class="section-head reveal">
                 <p class="kicker mono">Projects</p>
-                <h2 class="header">My first two <span class="accent">creations.</span></h2>
+                <h2>My first two <span class="accent">creations.</span></h2>
             </div>
             <div class="projects">
                 <article class="card reveal">
-                    <div class="preview preview-a" aria-hidden="true"></div>
+                    <div class="preview preview-a" aria-hidden="true">
+                        <div class="mock-browser">
+                            <div class="mock-bar"><i></i><i></i><i></i></div>
+                            <div class="mock-content">
+                                <span class="mock-pill"></span>
+                                <span class="mock-line wide"></span>
+                                <span class="mock-line mid"></span>
+                                <div class="mock-grid"><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="card-body">
-                        <p class="stack mono">HTML · CSS · JS</p>
-                        <h3>PORTFOLIO WEBSITE</h3>
-                        <p class="header">A personal website showcasing my skills, projects and journey as a developer
-                        </p>
-
-                        <a class="card-link header" href="https://github.com/raunak2011/raunak2011" target="_blank">View
-                            Github <span aria-hidden="true">↗</span></a>
+                        <p class="stack mono">HTML · CSS · JavaScript</p>
+                        <h3>Portfolio Website</h3>
+                        <p>A personal website showcasing my skills, projects, and journey as a developer.</p>
+                        <a class="card-link" href="https://github.com/raunak2011/raunak2011" target="_blank"
+                            rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
                 <article class="card reveal">
-                    <div class="preview preview-b" aria-hidden="true"></div>
+                    <div class="preview preview-b" aria-hidden="true">
+                        <div class="mock-tiles">
+                            <span class="tile"><i>÷</i><b>Calc</b></span>
+                            <span class="tile"><i>#</i><b>TicTac</b></span>
+                            <span class="tile"><i>◷</i><b>Age</b></span>
+                            <span class="tile"><i>◎</i><b>Cam</b></span>
+                        </div>
+                    </div>
                     <div class="card-body">
-                        <p class="stack mono">JavaScript · HTML · CSS </p>
-                        <h3>USEFUL TOOLS</h3>
-                        <p class="header">I have built a website which includes three tools age calculator, calculator
-                            and camera, as well as a Tictactoe game in it, you can always check it out.</p>
-                        <a class="card-link header" href="https://tic-tac-to-ebon.vercel.app/" target="_blank">View the
-                            website <span aria-hidden="true">↗</span></a>
+                        <p class="stack mono">JavaScript · HTML · CSS</p>
+                        <h3>Useful Tools</h3>
+                        <p>A web app combining three handy utilities &mdash; an age calculator, calculator, and camera
+                            &mdash; along with an interactive Tic-Tac-Toe game.</p>
+                        <a class="card-link" href="https://tic-tac-to-ebon.vercel.app/" target="_blank"
+                            rel="noopener noreferrer">View Website<span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
+            </div>
         </section>
     </main>
-    <script src="js/main.js?v=9" defer></script>
+    <script src="js/main.js?v=10" defer></script>
 </body>
 
 </html>

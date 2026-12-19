@@ -4,7 +4,6 @@
   const progressBar = document.querySelector('.progress span');
   const themeToggle = document.getElementById('themeToggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const navLinks = document.getElementById('primary-links');
 
   /* Theme -------------------------------------------------------------- */
   const themeColors = { dark: '#0e1310', light: '#f5f7f0' };
@@ -31,31 +30,6 @@
     }
   });
 
-  /* Mobile navigation --------------------------------------------------- */
-  const menuToggle = document.getElementById('menuToggle');
-
-  const closeMenu = () => {
-    if (!menuToggle || !navLinks) return;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
-    navLinks.classList.remove('is-open');
-  };
-
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    navLinks?.classList.toggle('is-open', !isOpen);
-  });
-
-  navLinks?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
   /* Header state + reading progress ------------------------------------- */
   const updateOnScroll = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 12);
@@ -70,26 +44,6 @@
   window.addEventListener('scroll', updateOnScroll, { passive: true });
   window.addEventListener('resize', updateOnScroll, { passive: true });
   updateOnScroll();
-
-  /* Active navigation link ---------------------------------------------- */
-  const sectionLinks = [...(navLinks?.querySelectorAll('a[href^="#"]') || [])];
-  const linkedSections = sectionLinks
-    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
-    .filter(({ section }) => section);
-
-  if ('IntersectionObserver' in window && linkedSections.length) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        linkedSections.forEach(({ link, section }) => {
-          if (section === entry.target) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-40% 0px -50% 0px' });
-
-    linkedSections.forEach(({ section }) => sectionObserver.observe(section));
-  }
 
   /* Scroll reveals ------------------------------------------------------ */
   const revealItems = document.querySelectorAll('.reveal');
@@ -107,8 +61,4 @@
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
-
-  /* Footer year --------------------------------------------------------- */
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
 })();
